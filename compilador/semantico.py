@@ -92,7 +92,7 @@ class TablaSimbolos:
 
     El lenguaje solo tiene el bloque 'main { }', por lo que existe un único
     ámbito (global). Cada entrada guarda:
-        nombre, tipo, ambito, direccion, tamano, valor,
+        nombre, tipo, ambito, direccion, tamano, loc (celda TM), valor,
         linea_declaracion, columna, lineas (todas las líneas donde aparece)
     """
 
@@ -112,6 +112,9 @@ class TablaSimbolos:
             "ambito": self.ambito,
             "direccion": self._siguiente_direccion,
             "tamano": tamano,
+            # Celda de la TM (una palabra por variable): desplazamiento respecto
+            # de gp que usa el generador de código (equivale a st_lookup).
+            "loc": len(self._entradas),
             "valor": None,
             "linea_declaracion": linea,
             "columna": columna,
@@ -391,10 +394,11 @@ class AnalizadorSemantico:
             self._traza(nodo, "ASIGNAR", f"{entrada['nombre']}{op}  ({entrada['tipo']} ✓)")
 
     def _s_SENT_IN(self, nodo):
-        entrada = self._usar(nodo["children"][0])
-        if entrada is not None:
-            entrada["valor"] = None
-            self._traza(nodo, "ASIGNAR", f"cin >> {entrada['nombre']}  (valor conocido solo en ejecución)")
+        for nodo_id in nodo["children"]:
+            entrada = self._usar(nodo_id)
+            if entrada is not None:
+                entrada["valor"] = None
+                self._traza(nodo, "ASIGNAR", f"cin >> {entrada['nombre']}  (valor conocido solo en ejecución)")
 
     def _s_SENT_OUT(self, nodo):
         for hijo in nodo["children"]:
@@ -482,7 +486,9 @@ class AnalizadorSemantico:
         pila = [nodo]
         while pila:
             actual = pila.pop()
-            if actual.get("type") in ("ASIGNACION", "INCREMENTO_OP", "SENT_IN") and actual.get("children"):
+            if actual.get("type") == "SENT_IN":
+                nombres.update(h.get("value") for h in actual.get("children", []))
+            elif actual.get("type") in ("ASIGNACION", "INCREMENTO_OP") and actual.get("children"):
                 nombres.add(actual["children"][0].get("value"))
             pila.extend(actual.get("children", []))
         return nombres
@@ -564,6 +570,17 @@ class AnalizadorSemantico:
 
         if tipo == ERROR:
             attrs["tipo"] = ERROR
+        elif op == "-":
+            # Menos unario: solo numéricos; conserva el tipo del operando.
+            if tipo in NUMERICOS:
+                attrs["tipo"] = tipo
+                valor = _atributos(operando).get("valor")
+                if valor is not None:
+                    attrs["valor"] = -valor
+                self._traza(nodo, "TIPO", f"-{_texto_expresion(operando)} : {tipo}")
+            else:
+                self._error(nodo, E_OPERADOR, f"'-' unario requiere un operando numérico, se recibió {tipo}")
+                attrs["tipo"] = ERROR
         elif op != "!":
             self._error(nodo, E_OPERADOR, f"'{op}' es un operador binario, no puede usarse como unario")
             attrs["tipo"] = ERROR

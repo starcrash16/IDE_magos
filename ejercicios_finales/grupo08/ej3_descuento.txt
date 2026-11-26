@@ -1,0 +1,24 @@
+main {
+  // Ejercicio selectivo: descuento segun el monto de la compra
+  float monto, desc, pagar;
+  cin >> monto;
+  if monto < 500 then
+    desc = 0;
+  else
+    if monto <= 1000 then
+      desc = 0.05;
+    else
+      if monto <= 7000 then
+        desc = 0.11;
+      else
+        if monto <= 15000 then
+          desc = 0.18;
+        else
+          desc = 0.25;
+        end
+      end
+    end
+  end
+  pagar = monto - monto * desc;
+  cout << "Total a pagar: $" << pagar;
+}

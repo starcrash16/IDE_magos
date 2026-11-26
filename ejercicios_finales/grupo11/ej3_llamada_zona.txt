@@ -1,0 +1,36 @@
+main {
+  // Ejercicio selectivo: costo de una llamada internacional segun la clave de zona
+  int clave, minutos;
+  float precio, costo;
+  cin >> clave >> minutos;
+  precio = 0.0;
+  if clave == 12 then
+    precio = 2;
+  else
+    if clave == 15 then
+      precio = 2.2;
+    else
+      if clave == 18 then
+        precio = 4.5;
+      else
+        if clave == 19 then
+          precio = 3.5;
+        else
+          if clave == 23 || clave == 25 then
+            precio = 6;
+          else
+            if clave == 29 then
+              precio = 5;
+            end
+          end
+        end
+      end
+    end
+  end
+  if precio == 0 then
+    cout << "Clave de zona invalida";
+  else
+    costo = minutos * precio;
+    cout << "Costo total de la llamada: $" << costo;
+  end
+}

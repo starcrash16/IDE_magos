@@ -1,0 +1,22 @@
+main {
+  // Ejercicio selectivo: facultades menores.
+  // Datos: matricula carrera(1=Economia 2=Computacion 3=Administracion 4=Contabilidad) semestre promedio
+  int matricula, carrera, semestre, aceptado;
+  float promedio;
+  cin >> matricula >> carrera >> semestre >> promedio;
+  aceptado = 0;
+  if carrera == 1 && semestre >= 6 && promedio >= 8.8 then
+    aceptado = 1;
+  end
+  if carrera == 2 && semestre > 6 && promedio > 8.5 then
+    aceptado = 1;
+  end
+  if (carrera == 3 || carrera == 4) && semestre > 5 && promedio > 8.5 then
+    aceptado = 1;
+  end
+  if aceptado == 1 then
+    cout << "Matricula: " << matricula << "  Carrera: " << carrera << "  Aceptado=1";
+  else
+    cout << "Matricula: " << matricula << "  Carrera: " << carrera << "  No aceptado=0";
+  end
+}

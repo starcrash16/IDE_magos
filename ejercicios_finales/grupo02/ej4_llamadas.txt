@@ -1,0 +1,35 @@
+main {
+  // Ejercicio repetitivo: costo de un conjunto de llamadas.
+  // Por llamada: tipo (1=Internacional, 2=Nacional, 3=Local) y minutos. Tipo 0 termina.
+  int tipo, minutos, locales;
+  float costo, total;
+  total = 0.0;
+  locales = 0;
+  cin >> tipo;
+  while tipo != 0
+    cin >> minutos;
+    costo = 0.0;
+    if tipo == 1 then
+      costo = 7.59;
+      if minutos > 3 then
+        costo = costo + (minutos - 3) * 3.03;
+      end
+    else
+      if tipo == 2 then
+        costo = 1.20;
+        if minutos > 3 then
+          costo = costo + (minutos - 3) * 0.48;
+        end
+      else
+        locales = locales + 1;
+        if locales > 50 then
+          costo = 0.60;
+        end
+      end
+    end
+    cout << "Llamada tipo " << tipo << ", " << minutos << " min: $" << costo;
+    total = total + costo;
+    cin >> tipo;
+  end
+  cout << "Total a pagar: $" << total;
+}

@@ -1,0 +1,21 @@
+main {
+  // Ejercicio repetitivo: numeros primos menores a M y cuantos son
+  int m, n, d, esPrimo, cuenta;
+  cin >> m;
+  cuenta = 0;
+  for (n = 2; n < m; n++)
+    esPrimo = 1;
+    d = 2;
+    while d * d <= n && esPrimo == 1
+      if n % d == 0 then
+        esPrimo = 0;
+      end
+      d++;
+    end
+    if esPrimo == 1 then
+      cout << n;
+      cuenta++;
+    end
+  end
+  cout << "Primos menores a " << m << ": " << cuenta;
+}

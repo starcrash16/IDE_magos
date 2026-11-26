@@ -1,0 +1,7 @@
+main {
+  // Ejercicio secuencial: cambio que se entrega al cliente
+  float costo, pago, cambio;
+  cin >> costo >> pago;
+  cambio = pago - costo;
+  cout << "Cambio: $" << cambio;
+}

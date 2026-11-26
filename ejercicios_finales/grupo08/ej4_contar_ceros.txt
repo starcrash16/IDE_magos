@@ -1,0 +1,13 @@
+main {
+  // Ejercicio repetitivo: cuenta los ceros de una lista de enteros que termina con -1
+  int x, ceros;
+  ceros = 0;
+  cin >> x;
+  while x != -1
+    if x == 0 then
+      ceros++;
+    end
+    cin >> x;
+  end
+  cout << "Cantidad de ceros: " << ceros;
+}

@@ -1,0 +1,42 @@
+main {
+  // Ejercicio repetitivo: produccion de 5 tipos de vino durante N anios.
+  // Por cada anio se leen los litros de los tipos 1 a 5.
+  int n, anio, v1, v2, v3, v4, v5, totalAnio;
+  int t1, t2, t3, t4, t5, maxT2, anioMaxT2, haySinT3;
+  cin >> n;
+  t1 = 0;
+  t2 = 0;
+  t3 = 0;
+  t4 = 0;
+  t5 = 0;
+  maxT2 = 0;
+  anioMaxT2 = 0;
+  haySinT3 = 0;
+  for (anio = 1; anio <= n; anio++)
+    cin >> v1 >> v2 >> v3 >> v4 >> v5;
+    t1 = t1 + v1;
+    t2 = t2 + v2;
+    t3 = t3 + v3;
+    t4 = t4 + v4;
+    t5 = t5 + v5;
+    totalAnio = v1 + v2 + v3 + v4 + v5;
+    cout << "b) Total producido en el anio " << anio << ": " << totalAnio;
+    if anio == 1 || v2 > maxT2 then
+      maxT2 = v2;
+      anioMaxT2 = anio;
+    end
+    if v3 == 0 then
+      cout << "d) En el anio " << anio << " no se produjo vino tipo 3";
+      haySinT3 = 1;
+    end
+  end
+  cout << "a) Total tipo 1: " << t1;
+  cout << "a) Total tipo 2: " << t2;
+  cout << "a) Total tipo 3: " << t3;
+  cout << "a) Total tipo 4: " << t4;
+  cout << "a) Total tipo 5: " << t5;
+  cout << "c) Mayor produccion de tipo 2: anio " << anioMaxT2 << " con " << maxT2 << " litros";
+  if haySinT3 == 0 then
+    cout << "d) Todos los anios se produjo vino tipo 3";
+  end
+}

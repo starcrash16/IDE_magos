@@ -9,10 +9,16 @@ Se importan en main.py y se asignan como métodos de la clase.
 import subprocess
 import json
 import os
-from PySide6.QtGui import QColor
+import importlib.util
+from datetime import datetime
+from PySide6.QtGui import QColor, QFont, QTextCursor, QTextCharFormat
 import sys
 
-from PySide6.QtWidgets import QFileDialog, QMessageBox, QTableWidgetItem
+from PySide6.QtWidgets import QFileDialog, QMessageBox, QTableWidgetItem, QInputDialog, QApplication
+
+# Máximo de instrucciones TM por ejecución (≈ 1 millón por segundo); el botón
+# "Detener" de la pestaña Ejecución corta antes cualquier ciclo infinito.
+LIMITE_PASOS_TM = 100_000_000
 
 
 """
@@ -466,14 +472,16 @@ def _mostrar_arbol_sintactico(self, ast_dict):
     self.arbol_grafico.dibujar(ast_dict)
 
 
-def _llenar_tabla_errores(self, errores_lexicos, errores_sintacticos, errores_semanticos=()):
+def _llenar_tabla_errores(self, errores_lexicos, errores_sintacticos, errores_semanticos=(),
+                          errores_generacion=()):
     """Llena la tabla de Errores con las listas de cada fase (línea, columna, descripción)."""
     self.lista_errores.setRowCount(0)
 
     # ✅ implemented by agent — labeled [SINTÁCTICO] and using columna
     for etiqueta, errores in (("Léxico", errores_lexicos),
                               ("[SINTÁCTICO]", errores_sintacticos),
-                              ("[SEMÁNTICO]", errores_semanticos)):
+                              ("[SEMÁNTICO]", errores_semanticos),
+                              ("[GENERACIÓN]", errores_generacion)):
         for error in errores:
             fila = self.lista_errores.rowCount()
             self.lista_errores.insertRow(fila)
@@ -686,6 +694,7 @@ def _llenar_tabla_simbolos(self, simbolos):
             simbolo.get("tipo", ""),
             str(simbolo.get("direccion", "")),
             str(simbolo.get("tamano", "")),
+            f"{simbolo['loc']}(gp)" if simbolo.get("loc") is not None else "",
             formatear_valor(valor) if valor is not None else "—",
             simbolo.get("ambito", ""),
             str(simbolo.get("linea_declaracion", "")),
@@ -725,22 +734,10 @@ def ejecutar_semantico(self):
         )
         return
 
+    _mostrar_resultado_semantico(self, datos)
     errores_lexicos = datos.get("errores_lexicos", [])
     errores_sintacticos = datos.get("errores_sintacticos", [])
     errores_semanticos = datos.get("errores_semanticos", [])
-
-    # AST de la fase anterior (base del análisis)
-    _mostrar_arbol_sintactico(self, datos.get("ast"))
-
-    # AST original → AST con anotaciones semánticas (misma forma, nodo por nodo)
-    self._ultimo_ast_anotado = datos.get("ast_anotado")
-    self._ultimo_ast_anotado_abstracto = _abstraer_ast(self._ultimo_ast_anotado)
-    _llenar_arbol(self.arbol_sem_original, self._ultimo_ast_abstracto, "⚠ No se pudo construir el AST.")
-    _llenar_arbol(self.arbol_sem_anotado, self._ultimo_ast_anotado_abstracto,
-                  "⚠ No se pudo construir el árbol anotado.")
-
-    _llenar_traza(self, datos.get("traza", []))
-    _llenar_tabla_simbolos(self, datos.get("tabla_simbolos", []))
     _llenar_tabla_errores(self, errores_lexicos, errores_sintacticos, errores_semanticos)
 
     self.tabs_resultados.setCurrentIndex(self.tabs_resultados.indexOf(self.tab_semantico))
@@ -758,6 +755,22 @@ def ejecutar_semantico(self):
             f"Análisis semántico completado: sin errores ✓ "
             f"({len(datos.get('tabla_simbolos', []))} símbolos)", 5000
         )
+
+
+def _mostrar_resultado_semantico(self, datos):
+    """Árbol sintáctico, AST original vs. anotado, recorrido y tabla de símbolos."""
+    # AST de la fase anterior (base del análisis)
+    _mostrar_arbol_sintactico(self, datos.get("ast"))
+
+    # AST original → AST con anotaciones semánticas (misma forma, nodo por nodo)
+    self._ultimo_ast_anotado = datos.get("ast_anotado")
+    self._ultimo_ast_anotado_abstracto = _abstraer_ast(self._ultimo_ast_anotado)
+    _llenar_arbol(self.arbol_sem_original, self._ultimo_ast_abstracto, "⚠ No se pudo construir el AST.")
+    _llenar_arbol(self.arbol_sem_anotado, self._ultimo_ast_anotado_abstracto,
+                  "⚠ No se pudo construir el árbol anotado.")
+
+    _llenar_traza(self, datos.get("traza", []))
+    _llenar_tabla_simbolos(self, datos.get("tabla_simbolos", []))
 
 
 def exportar_reporte_semantico(self):
@@ -783,3 +796,257 @@ def exportar_reporte_semantico(self):
         self.barra_estado.showMessage(f"Reporte semántico guardado en {ruta}", 5000)
     except Exception as e:
         QMessageBox.critical(self, "Error", f"No se pudo guardar el reporte:\n{e}")
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# Generación de código TM (Fase 4) y ejecución en la máquina TM
+# ══════════════════════════════════════════════════════════════════════════════
+
+_COLORES_OP_TM = {
+    "LD": "#4ec9b0", "ST": "#4ec9b0", "LDA": "#4ec9b0", "LDC": "#b5cea8",
+    "ADD": "#4fc1ff", "SUB": "#4fc1ff", "MUL": "#4fc1ff", "DIV": "#4fc1ff",
+    "JLT": "#c586c0", "JLE": "#c586c0", "JGT": "#c586c0", "JGE": "#c586c0",
+    "JEQ": "#c586c0", "JNE": "#c586c0",
+    "IN": "#ffd700", "OUT": "#ffd700", "OUTC": "#ffd700", "HALT": "#ff6b6b",
+}
+
+_ESTILO_INFO_OK = "color: #4ec9b0; font-weight: bold;"
+_ESTILO_INFO_ERROR = "color: #ff6b6b; font-weight: bold;"
+_ESTILO_INFO_AVISO = "color: #ffb86c; font-weight: bold;"
+
+
+def _limpiar_codigo(self, mensaje, estilo=_ESTILO_INFO_ERROR):
+    """Borra el código mostrado: nunca se presenta una salida previa como válida."""
+    self._codigo_vigente = False
+    self._archivo_tm_actual = None
+    self.tabla_tm.setRowCount(0)
+    self.texto_tm.clear()
+    self.texto_ci.clear()
+    self.lbl_codigo_info.setText(mensaje)
+    self.lbl_codigo_info.setStyleSheet(estilo)
+
+
+def _marcar_codigo_desactualizado(self):
+    """El fuente cambió: el código TM mostrado ya no le corresponde."""
+    if getattr(self, "_codigo_vigente", False):
+        self._codigo_vigente = False
+        self.lbl_codigo_info.setText(
+            "⚠ El programa fuente cambió después de generar este código: "
+            "vuelve a generarlo (o usa Ejecutar, que recompila)."
+        )
+        self.lbl_codigo_info.setStyleSheet(_ESTILO_INFO_AVISO)
+
+
+def _llenar_tabla_tm(self, lineas):
+    self.tabla_tm.setRowCount(0)
+    self.tabla_tm.clearSpans()
+    verde = QColor("#6a9955")
+    for linea in lineas:
+        fila = self.tabla_tm.rowCount()
+        self.tabla_tm.insertRow(fila)
+        if linea.get("tipo") == "comentario":
+            marca = QTableWidgetItem("*")
+            marca.setForeground(verde)
+            texto = QTableWidgetItem(linea["texto"].lstrip("* "))
+            texto.setForeground(verde)
+            fuente = QFont(texto.font())
+            fuente.setItalic(True)
+            texto.setFont(fuente)
+            self.tabla_tm.setItem(fila, 0, marca)
+            self.tabla_tm.setItem(fila, 1, texto)
+            self.tabla_tm.setSpan(fila, 1, 1, 3)
+            self.tabla_tm.setRowHidden(fila, not self.chk_comentarios_tm.isChecked())
+            continue
+        color = QColor(_COLORES_OP_TM.get(linea["op"], "#d4d4d4"))
+        valores = (f"{linea['dir']:3d}:", linea["op"], linea["operandos"], linea.get("comentario", ""))
+        for col, valor in enumerate(valores):
+            item = QTableWidgetItem(valor)
+            if col == 1:
+                item.setForeground(color)
+            elif col == 3:
+                item.setForeground(QColor("#858585"))
+            self.tabla_tm.setItem(fila, col, item)
+    # Anchos fijos: los comentarios ocupan varias columnas y no deben ensancharlas.
+    for col, ancho in enumerate((80, 90, 130)):
+        self.tabla_tm.setColumnWidth(col, ancho)
+
+
+def generar_codigo(self, mostrar_pestana=True):
+    """
+    Genera el código TM del programa actual (Compilar → Generar Cód. Intermedio).
+    1. Guarda el fuente e invoca compilador/cgen.py (léxico → sintáctico →
+       semántico → codeGen). cgen.py escribe <fuente>.tm y <fuente>.ci.
+    2. Actualiza árbol, semántica, símbolos y errores con ESA compilación.
+    3. Muestra el .tm (tabla y texto) y el .ci en la pestaña "Código Intermedio".
+    Devuelve el diccionario de resultados si se generó código; None si no.
+    """
+    if not _guardar_antes_de_compilar(self, "de generación de código"):
+        return None
+
+    self.barra_estado.showMessage("Generando código TM...", 5000)
+    salida = _correr_script_compilador(self, "cgen.py", "generador de código")
+    if salida is None:
+        _limpiar_codigo(self, "✖ No se pudo ejecutar el generador de código.")
+        return None
+    try:
+        datos = json.loads(salida)
+    except json.JSONDecodeError as e:
+        _limpiar_codigo(self, "✖ La salida del generador no es JSON válido.")
+        QMessageBox.critical(self, "Error de formato",
+                             f"La salida del generador no es JSON válido:\n{e}\n\nSalida:\n{salida[:500]}")
+        return None
+
+    _mostrar_resultado_semantico(self, datos)
+    _llenar_tabla_errores(self, datos.get("errores_lexicos", []), datos.get("errores_sintacticos", []),
+                          datos.get("errores_semanticos", []), datos.get("errores_generacion", []))
+
+    fuente = os.path.basename(self.archivo_actual)
+    if not datos.get("generado"):
+        motivo = "; ".join(e.get("descripcion", "") for e in datos.get("errores_generacion", []))
+        _limpiar_codigo(self, f"✖ {fuente}: {motivo}")
+        self.tabs_resultados.setCurrentIndex(self.tabs_resultados.indexOf(self.lista_errores))
+        self.barra_estado.showMessage("No se generó código TM — ver pestaña Errores", 8000)
+        return None
+
+    lineas = datos.get("lineas_tm", [])
+    n_instr = sum(1 for l in lineas if l.get("tipo") == "instruccion")
+    _llenar_tabla_tm(self, lineas)
+    self.texto_tm.setPlainText(datos.get("tm") or "")
+    self.texto_ci.setPlainText(datos.get("ci") or "")
+    self._archivo_tm_actual = datos.get("archivo_tm")
+    self._codigo_vigente = True
+    self.lbl_codigo_info.setText(
+        f"✔ {os.path.basename(self._archivo_tm_actual or '')} — {n_instr} instrucciones TM · "
+        f"generado a las {datetime.now():%H:%M:%S} a partir de {fuente}"
+    )
+    self.lbl_codigo_info.setStyleSheet(_ESTILO_INFO_OK)
+    if mostrar_pestana:
+        self.tabs_resultados.setCurrentIndex(self.tabs_resultados.indexOf(self.tab_codigo))
+    self.barra_estado.showMessage(f"Código TM generado: {n_instr} instrucciones ✓", 5000)
+    return datos
+
+
+def _cargar_simulador_tm():
+    """Importa compilador/tm.py (el simulador) sin alterar sys.path del IDE."""
+    ruta = os.path.join(os.path.dirname(os.path.abspath(__file__)), "compilador", "tm.py")
+    spec = importlib.util.spec_from_file_location("simulador_tm", ruta)
+    modulo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modulo)
+    return modulo
+
+
+def _consola_escribir(self, texto, color="#d4d4d4", negrita=False):
+    cursor = self.consola_ejecucion.textCursor()
+    cursor.movePosition(QTextCursor.End)
+    formato = QTextCharFormat()
+    formato.setForeground(QColor(color))
+    formato.setFontWeight(QFont.Bold if negrita else QFont.Normal)
+    cursor.insertText(texto, formato)
+    self.consola_ejecucion.setTextCursor(cursor)
+    self.consola_ejecucion.ensureCursorVisible()
+
+
+def _consola_en_inicio_de_linea(self):
+    texto = self.consola_ejecucion.toPlainText()
+    return not texto or texto.endswith("\n")
+
+
+def ejecutar_programa(self):
+    """
+    Compilar → Ejecutar.
+    Recompila el fuente actual (así el .tm siempre le corresponde) y carga en el
+    simulador TM el ARCHIVO .tm generado — no el fuente ni el .ci —. Las entradas
+    que pide IN se solicitan con un cuadro de diálogo y quedan en la consola junto
+    con lo que escribe OUT.
+    """
+    datos = generar_codigo(self, mostrar_pestana=False)
+    if datos is None:
+        self.consola_ejecucion.clear()
+        self.lbl_ejecucion_info.setText("✖ No se ejecutó: la compilación no produjo código TM (ver Errores).")
+        self.lbl_ejecucion_info.setStyleSheet(_ESTILO_INFO_ERROR)
+        return
+
+    ruta_tm = datos.get("archivo_tm")
+    try:
+        with open(ruta_tm, encoding="utf-8") as f:
+            texto_tm = f.read()
+        tm = _cargar_simulador_tm()
+    except Exception as e:
+        QMessageBox.critical(self, "Error", f"No se pudo cargar el archivo TM:\n{e}")
+        return
+
+    maquina = tm.MaquinaTM()
+    errores_carga = maquina.cargar(texto_tm)
+
+    self.tabs_resultados.setCurrentIndex(self.tabs_resultados.indexOf(self.tab_ejecucion))
+    self.consola_ejecucion.clear()
+    _consola_escribir(self, f"TM ▸ cargando {os.path.basename(ruta_tm)}\n", "#858585")
+    if errores_carga:
+        for err in errores_carga:
+            _consola_escribir(self, err + "\n", "#ff6b6b")
+        self.lbl_ejecucion_info.setText("✖ El simulador TM no pudo cargar el archivo generado.")
+        self.lbl_ejecucion_info.setStyleSheet(_ESTILO_INFO_ERROR)
+        return
+    _consola_escribir(self, "TM ▸ ejecutando…\n\n", "#858585")
+    self.lbl_ejecucion_info.setText(f"Ejecutando {os.path.basename(ruta_tm)} en la TM…")
+    self.lbl_ejecucion_info.setStyleSheet(_ESTILO_INFO_AVISO)
+
+    # Se pueden teclear varios valores de una vez (separados por espacios o comas);
+    # cada IN consume el siguiente y solo se vuelve a preguntar cuando se acaban.
+    pendientes = []
+
+    def entrada(prompt):
+        while not pendientes:
+            texto, ok = QInputDialog.getText(
+                self, "Entrada para la TM (IN)",
+                f"{prompt}\n(puedes escribir varios valores separados por espacios)")
+            if not ok:
+                return None
+            pendientes.extend(texto.replace(",", " ").split())
+        valor = pendientes.pop(0)
+        if not _consola_en_inicio_de_linea(self):
+            _consola_escribir(self, "\n")
+        try:
+            float(valor)
+            _consola_escribir(self, f"[IN] {valor}\n", "#4fc1ff", negrita=True)
+        except ValueError:
+            _consola_escribir(self, f"[IN] '{valor}' no es un número, se vuelve a pedir\n", "#ff6b6b")
+        return valor
+
+    def salida(texto):
+        _consola_escribir(self, texto, "#ffd700")
+
+    def progreso(pasos):
+        # Mantiene la interfaz viva en ejecuciones largas y atiende "Detener".
+        self.lbl_ejecucion_info.setText(
+            f"Ejecutando {os.path.basename(ruta_tm)} en la TM… {pasos:,} instrucciones")
+        QApplication.processEvents()
+        return not self._detener_tm
+
+    # Durante la ejecución no se puede volver a compilar/ejecutar (processEvents
+    # atiende la interfaz y permitiría reentrar).
+    acciones = (self.act_lexico, self.act_sintactico, self.act_semantico,
+                self.act_intermedio, self.act_ejecutar)
+    self._detener_tm = False
+    self.btn_detener_tm.setEnabled(True)
+    for accion in acciones:
+        accion.setEnabled(False)
+    try:
+        estado = maquina.ejecutar(entrada, salida, max_pasos=LIMITE_PASOS_TM, progreso=progreso)
+    finally:
+        self.btn_detener_tm.setEnabled(False)
+        for accion in acciones:
+            accion.setEnabled(True)
+
+    if not _consola_en_inicio_de_linea(self):
+        _consola_escribir(self, "\n")
+    descripcion = tm.DESCRIPCION_ESTADO.get(estado, estado)
+    ok = estado == tm.HALT
+    _consola_escribir(self, f"\nTM ▸ {descripcion} — {maquina.pasos} instrucciones ejecutadas\n",
+                      "#4ec9b0" if ok else "#ff6b6b", negrita=True)
+    self.lbl_ejecucion_info.setText(
+        f"{'✔' if ok else '✖'} {os.path.basename(ruta_tm)}: {descripcion} "
+        f"({maquina.pasos} instrucciones)"
+    )
+    self.lbl_ejecucion_info.setStyleSheet(_ESTILO_INFO_OK if ok else _ESTILO_INFO_ERROR)
+    self.barra_estado.showMessage(f"Ejecución en TM: {descripcion}", 8000)

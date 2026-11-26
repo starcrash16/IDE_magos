@@ -1,0 +1,26 @@
+main {
+  // Ejercicio selectivo: imprime tres enteros en orden creciente
+  int a, b, c;
+  cin >> a >> b >> c;
+  if a <= b then
+    if b <= c then
+      cout << a << " " << b << " " << c;
+    else
+      if a <= c then
+        cout << a << " " << c << " " << b;
+      else
+        cout << c << " " << a << " " << b;
+      end
+    end
+  else
+    if a <= c then
+      cout << b << " " << a << " " << c;
+    else
+      if b <= c then
+        cout << b << " " << c << " " << a;
+      else
+        cout << c << " " << b << " " << a;
+      end
+    end
+  end
+}

@@ -1,0 +1,14 @@
+main {
+  // Ejercicio selectivo: positivo=0, negativo=1 o nulo=2
+  int n;
+  cin >> n;
+  if n > 0 then
+    cout << "positivo=0";
+  else
+    if n < 0 then
+      cout << "negativo=1";
+    else
+      cout << "nulo=2";
+    end
+  end
+}

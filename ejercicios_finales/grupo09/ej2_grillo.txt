@@ -1,0 +1,12 @@
+main {
+  // Ejercicio selectivo: temperatura T = N / 4 + 40 a partir de los sonidos del grillo
+  int n;
+  float t;
+  cin >> n;
+  if n >= 0 then
+    t = n / 4.0 + 40;
+    cout << "Temperatura: " << t << " grados Fahrenheit";
+  else
+    cout << "Dato invalido: el numero de sonidos no puede ser negativo";
+  end
+}

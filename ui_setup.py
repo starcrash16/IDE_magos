@@ -8,7 +8,7 @@ from PySide6.QtWidgets import (
     QTabWidget, QTableWidget, QToolBar,
     QStatusBar, QStyle, QLabel,
     QPlainTextEdit, QTextEdit,
-    QTreeView, QPushButton, QDialog
+    QTreeView, QPushButton, QDialog, QCheckBox
 )
 
 from PySide6.QtWidgets import QFileSystemModel
@@ -360,6 +360,9 @@ class SetupInterfaz:
         self.tabs_resultados = QTabWidget()
         self.configurar_paneles_resultados()
 
+        # Si el fuente cambia, el código TM mostrado deja de corresponderle.
+        self.editor.textChanged.connect(self._marcar_codigo_desactualizado)
+
         # Splitter vertical: permite redimensionar editor vs. panel inferior
         splitter_vertical = QSplitter(Qt.Vertical)
         splitter_vertical.addWidget(self.editor)
@@ -445,6 +448,8 @@ class SetupInterfaz:
         self.act_lexico.triggered.connect(self.ejecutar_lexico)
         self.act_sintactico.triggered.connect(self.ejecutar_sintactico)
         self.act_semantico.triggered.connect(self.ejecutar_semantico)
+        self.act_intermedio.triggered.connect(self.generar_codigo)
+        self.act_ejecutar.triggered.connect(self.ejecutar_programa)
 
     # ─── Barra de Herramientas ────────────────────────────────────────────────
 
@@ -531,9 +536,9 @@ class SetupInterfaz:
         self.tabla_tokens.setAlternatingRowColors(True)
 
         # ── Tabla de Símbolos ─────────────────────────────────────────────
-        self.tabla_simbolos = QTableWidget(0, 8)
+        self.tabla_simbolos = QTableWidget(0, 9)
         self.tabla_simbolos.setHorizontalHeaderLabels(
-            ["Nombre", "Tipo", "Dirección", "Tamaño", "Valor", "Ámbito", "Línea decl.", "Líneas"]
+            ["Nombre", "Tipo", "Dirección", "Tamaño", "Loc. TM", "Valor", "Ámbito", "Línea decl.", "Líneas"]
         )
         self.tabla_simbolos.setStyleSheet(estilo_tabla)
         self.tabla_simbolos.horizontalHeader().setStretchLastSection(True)
@@ -556,22 +561,119 @@ class SetupInterfaz:
         # ── Análisis semántico (AST original vs anotado + recorrido) ──────
         self.tab_semantico = self.crear_panel_semantico(estilo_tabla)
 
-        self.codigo_intermedio = QTextEdit()
-        self.codigo_intermedio.setReadOnly(True)
-        self.codigo_intermedio.setStyleSheet(estilo_texto)
+        # ── Código Intermedio (.tm) + código de tres direcciones (.ci) ───
+        self.tab_codigo = self.crear_panel_codigo(estilo_tabla)
 
-        self.consola_ejecucion = QTextEdit()
-        self.consola_ejecucion.setReadOnly(True)
-        self.consola_ejecucion.setStyleSheet(estilo_texto)
+        # ── Ejecución en la TM ────────────────────────────────────────────
+        self.tab_ejecucion = self.crear_panel_ejecucion(estilo_texto)
 
         # ── Agregar pestañas ──────────────────────────────────────────────
         self.tabs_resultados.addTab(self.tabla_tokens,      "Tokens")
         self.tabs_resultados.addTab(self.tab_arbol,         "Árbol Sintáctico")
         self.tabs_resultados.addTab(self.tab_semantico,     "Semántica")
-        self.tabs_resultados.addTab(self.codigo_intermedio, "Cód. Intermedio")
+        self.tabs_resultados.addTab(self.tab_codigo,        "Código Intermedio")
         self.tabs_resultados.addTab(self.tabla_simbolos,    "Símbolos")
         self.tabs_resultados.addTab(self.lista_errores,     "Errores")
-        self.tabs_resultados.addTab(self.consola_ejecucion, "Ejecución")
+        self.tabs_resultados.addTab(self.tab_ejecucion,     "Ejecución")
+
+    # ─── Panel "Código Intermedio" (código TM generado) ──────────────────────
+
+    def crear_panel_codigo(self, estilo_tabla):
+        """
+        Pestaña "Código Intermedio":
+          · Código TM (.tm)  — tabla Dirección | Instrucción | Operandos | Comentario
+          · Archivo .tm      — el texto exacto que recibe el simulador
+          · Código intermedio de tres direcciones (.ci) — salida didáctica aparte
+        """
+        panel = QWidget()
+        layout = QVBoxLayout(panel)
+        layout.setContentsMargins(4, 4, 4, 4)
+
+        barra = QHBoxLayout()
+        self.lbl_codigo_info = QLabel("Genera el código (Compilar → Generar Cód. Intermedio) para ver las instrucciones TM.")
+        self.lbl_codigo_info.setStyleSheet("color: #858585; font-weight: bold;")
+        self.lbl_codigo_info.setWordWrap(True)
+        barra.addWidget(self.lbl_codigo_info, 1)
+
+        self.chk_comentarios_tm = QCheckBox("Mostrar comentarios")
+        self.chk_comentarios_tm.setChecked(True)
+        self.chk_comentarios_tm.setStyleSheet("color: #d4d4d4;")
+        self.chk_comentarios_tm.toggled.connect(self._alternar_comentarios_tm)
+        barra.addWidget(self.chk_comentarios_tm)
+        layout.addLayout(barra)
+
+        self.tabs_codigo = QTabWidget()
+        self.tabs_codigo.setStyleSheet(ESTILO_SUBPESTANAS)
+
+        self.tabla_tm = QTableWidget(0, 4)
+        self.tabla_tm.setHorizontalHeaderLabels(["Dirección", "Instrucción", "Operandos", "Comentario"])
+        self.tabla_tm.setStyleSheet(estilo_tabla)
+        self.tabla_tm.horizontalHeader().setStretchLastSection(True)
+        self.tabla_tm.verticalHeader().setVisible(False)
+        self.tabla_tm.setEditTriggers(QTableWidget.NoEditTriggers)
+        self.tabla_tm.setSelectionBehavior(QTableWidget.SelectRows)
+        self.tabla_tm.setFont(QFontDatabase.systemFont(QFontDatabase.FixedFont))
+
+        estilo_codigo = """
+            QPlainTextEdit {
+                background-color: #1e1e1e;
+                color: #d4d4d4;
+                border: 1px solid #3e3e3e;
+            }
+        """
+        self.texto_tm = QPlainTextEdit()
+        self.texto_tm.setReadOnly(True)
+        self.texto_tm.setLineWrapMode(QPlainTextEdit.NoWrap)
+        self.texto_tm.setFont(QFontDatabase.systemFont(QFontDatabase.FixedFont))
+        self.texto_tm.setStyleSheet(estilo_codigo)
+
+        self.texto_ci = QPlainTextEdit()
+        self.texto_ci.setReadOnly(True)
+        self.texto_ci.setLineWrapMode(QPlainTextEdit.NoWrap)
+        self.texto_ci.setFont(QFontDatabase.systemFont(QFontDatabase.FixedFont))
+        self.texto_ci.setStyleSheet(estilo_codigo)
+
+        self.tabs_codigo.addTab(self.tabla_tm, "Código TM (.tm)")
+        self.tabs_codigo.addTab(self.texto_tm, "Archivo .tm (texto)")
+        self.tabs_codigo.addTab(self.texto_ci, "Código intermedio de tres direcciones (.ci)")
+        layout.addWidget(self.tabs_codigo)
+        return panel
+
+    def _alternar_comentarios_tm(self, mostrar):
+        for fila in range(self.tabla_tm.rowCount()):
+            item = self.tabla_tm.item(fila, 0)
+            if item is not None and item.text() == "*":
+                self.tabla_tm.setRowHidden(fila, not mostrar)
+
+    # ─── Panel "Ejecución" (simulador TM) ────────────────────────────────────
+
+    def crear_panel_ejecucion(self, estilo_texto):
+        panel = QWidget()
+        layout = QVBoxLayout(panel)
+        layout.setContentsMargins(4, 4, 4, 4)
+
+        barra = QHBoxLayout()
+        self.lbl_ejecucion_info = QLabel("Compilar → Ejecutar: genera el .tm del programa actual y lo ejecuta en la TM.")
+        self.lbl_ejecucion_info.setStyleSheet("color: #858585; font-weight: bold;")
+        self.lbl_ejecucion_info.setWordWrap(True)
+        barra.addWidget(self.lbl_ejecucion_info, 1)
+        self.btn_detener_tm = QPushButton("Detener")
+        self.btn_detener_tm.setStyleSheet(ESTILO_BOTON)
+        self.btn_detener_tm.setEnabled(False)
+        self.btn_detener_tm.clicked.connect(lambda: setattr(self, "_detener_tm", True))
+        barra.addWidget(self.btn_detener_tm)
+        btn_limpiar = QPushButton("Limpiar")
+        btn_limpiar.setStyleSheet(ESTILO_BOTON)
+        btn_limpiar.clicked.connect(lambda: self.consola_ejecucion.clear())
+        barra.addWidget(btn_limpiar)
+        layout.addLayout(barra)
+
+        self.consola_ejecucion = QTextEdit()
+        self.consola_ejecucion.setReadOnly(True)
+        self.consola_ejecucion.setStyleSheet(estilo_texto)
+        self.consola_ejecucion.setFont(QFontDatabase.systemFont(QFontDatabase.FixedFont))
+        layout.addWidget(self.consola_ejecucion)
+        return panel
 
     # ─── Panel del Árbol Sintáctico (gráfico + lista) ─────────────────────────
 

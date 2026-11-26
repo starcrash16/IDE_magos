@@ -1,0 +1,9 @@
+main {
+  // Ejercicio secuencial: perimetro y area de un rectangulo
+  float base, altura, perimetro, area;
+  cin >> base >> altura;
+  perimetro = 2 * (base + altura);
+  area = base * altura;
+  cout << "Perimetro: " << perimetro;
+  cout << "Area: " << area;
+}

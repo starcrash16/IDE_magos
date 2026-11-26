@@ -16,6 +16,9 @@ from funciones_ide import (
     ejecutar_sintactico,
     ejecutar_semantico,
     exportar_reporte_semantico,
+    generar_codigo,
+    ejecutar_programa,
+    _marcar_codigo_desactualizado,
     _hay_cambios_sin_guardar,
     _confirmar_perder_cambios_o_guardar,
 )
@@ -28,7 +31,7 @@ class CompiladorIDE(SetupInterfaz, QMainWindow):
     """
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("IDE Compiladores - Fase 2")
+        self.setWindowTitle("IDE Compiladores")
         self.resize(1200, 800)
         self.archivo_actual = None
         # Definido en SetupInterfaz
@@ -45,6 +48,9 @@ CompiladorIDE.ejecutar_lexico                    = ejecutar_lexico
 CompiladorIDE.ejecutar_sintactico                = ejecutar_sintactico
 CompiladorIDE.ejecutar_semantico                 = ejecutar_semantico
 CompiladorIDE.exportar_reporte_semantico         = exportar_reporte_semantico
+CompiladorIDE.generar_codigo                     = generar_codigo
+CompiladorIDE.ejecutar_programa                  = ejecutar_programa
+CompiladorIDE._marcar_codigo_desactualizado      = _marcar_codigo_desactualizado
 CompiladorIDE._hay_cambios_sin_guardar           = _hay_cambios_sin_guardar
 CompiladorIDE._confirmar_perder_cambios_o_guardar = _confirmar_perder_cambios_o_guardar
 

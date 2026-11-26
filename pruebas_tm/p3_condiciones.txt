@@ -1,0 +1,29 @@
+main {
+  int x, y;
+  bool ok;
+  cin >> x;
+  cin >> y;
+  ok = x > y;
+  if ok then
+    cout << "x es mayor";
+  else
+    if x == y then
+      cout << "son iguales";
+    else
+      cout << "y es mayor";
+    end
+  end
+  if x >= 0 && y >= 0 then
+    cout << "ambos no negativos";
+  end
+  if x < 0 || y < 0 then
+    cout << "alguno negativo";
+  end
+  if !(x != y) then
+    cout << "!(x != y) es verdadero";
+  end
+  if x <= y then
+    cout << "x <= y";
+  end
+  cout << ok;
+}

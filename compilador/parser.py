@@ -40,12 +40,12 @@ repeticion        -> do lista_sentencias while expresion ;
 asignacion_simple -> id = expresion
 incremento        -> id ++ | id -- | asignacion_simple
 sentencia         -> ... | id ++ ; | id -- ;
-sent_in           -> cin >> id ;
+sent_in           -> cin lista_in ;
+lista_in          -> >> id | lista_in >> id
 sent_out          -> cout << salida ;
-salida            -> cadena
-                   | expresion
-                   | cadena << expresion
-                   | expresion << cadena
+salida            -> lista_salida
+lista_salida      -> elemento_salida | lista_salida << elemento_salida
+elemento_salida   -> cadena | expresion
 expresion         -> expresion_simple
                    | expresion_simple rel_op expresion_simple
                    | expresion && expresion
@@ -54,7 +54,9 @@ rel_op            -> < | <= | > | >= | == | !=
 expresion_simple  -> expresion_simple suma_op termino
                    | termino
 suma_op           -> + | - | ++ | --
-termino           -> termino mult_op factor
+termino           -> termino mult_op unario
+                   | unario
+unario            -> - unario
                    | factor
 mult_op           -> * | / | %
 factor            -> factor pot_op componente
@@ -382,7 +384,11 @@ def p_seleccion_if(p):
 
 def p_seleccion_if_else(p):
     """seleccion : IF expresion THEN lista_sentencias ELSE lista_sentencias fin_bloque"""
-    p[0] = ASTNode("SELECCION", [p[2], p[4], p[6]], line=p.lineno(1), column=p.lexpos(1))
+    # Si la rama 'then' está vacía se conserva como lista vacía; de lo contrario
+    # la rama 'else' quedaría en la posición del 'then' (if sin else aparente).
+    rama_then = p[4] if p[4] is not None else ASTNode(
+        "LISTA_SENTENCIAS", line=p.lineno(3), column=p.lexpos(3))
+    p[0] = ASTNode("SELECCION", [p[2], rama_then, p[6]], line=p.lineno(1), column=p.lexpos(1))
 
 def p_iteracion(p):
     """iteracion : WHILE expresion lista_sentencias fin_bloque"""
@@ -448,44 +454,54 @@ def p_sentencia_incremento(p):
         value=p[2], line=p.lineno(1), column=p.lexpos(1),
     )
 
-# PUNTO_Y_COMA present
-# identifier form correct (terminal)
+# cin >> a;   o   cin >> a >> b >> c;   (un hijo ID por variable leída)
 def p_sent_in(p):
-    """sent_in : CIN EXTRACCION IDENTIFICADOR PUNTO_Y_COMA"""
-    p[0] = ASTNode(
-        "SENT_IN",
-        [ASTNode("ID", value=p[3], line=p.lineno(3), column=p.lexpos(3))],
-        line=p.lineno(1), column=p.lexpos(1),
-    )
+    """sent_in : CIN lista_in PUNTO_Y_COMA"""
+    p[0] = ASTNode("SENT_IN", p[2], line=p.lineno(1), column=p.lexpos(1))
+
+def p_lista_in_single(p):
+    """lista_in : EXTRACCION IDENTIFICADOR"""
+    p[0] = [ASTNode("ID", value=p[2], line=p.lineno(2), column=p.lexpos(2))]
+
+def p_lista_in_multi(p):
+    """lista_in : lista_in EXTRACCION IDENTIFICADOR"""
+    p[0] = p[1] + [ASTNode("ID", value=p[3], line=p.lineno(3), column=p.lexpos(3))]
 
 # PUNTO_Y_COMA present
 def p_sent_out(p):
     """sent_out : COUT INSERCION salida PUNTO_Y_COMA"""
     p[0] = ASTNode("SENT_OUT", [p[3]], line=p.lineno(1), column=p.lexpos(1))
 
-def p_salida_cadena(p):
-    """salida : CADENA"""
+# cout << e1 << e2 << ... ;  cada elemento es una cadena o una expresión.
+# Un solo elemento produce SALIDA_CADENA / SALIDA_EXPRESION; varios, SALIDA_MIXTA
+# con los elementos como hijos en orden.
+def p_salida(p):
+    """salida : lista_salida"""
+    elementos = p[1]
+    if len(elementos) == 1:
+        unico = elementos[0]
+        if unico.type == "SALIDA_CADENA":
+            p[0] = unico
+        else:
+            p[0] = ASTNode("SALIDA_EXPRESION", [unico], line=unico.line, column=unico.column)
+    else:
+        p[0] = ASTNode("SALIDA_MIXTA", elementos, line=elementos[0].line, column=elementos[0].column)
+
+def p_lista_salida_single(p):
+    """lista_salida : elemento_salida"""
+    p[0] = [p[1]]
+
+def p_lista_salida_multi(p):
+    """lista_salida : lista_salida INSERCION elemento_salida"""
+    p[0] = p[1] + [p[3]]
+
+def p_elemento_salida_cadena(p):
+    """elemento_salida : CADENA"""
     p[0] = ASTNode("SALIDA_CADENA", value=p[1], line=p.lineno(1), column=p.lexpos(1))
 
-def p_salida_expresion(p):
-    """salida : expresion"""
-    p[0] = ASTNode("SALIDA_EXPRESION", [p[1]], line=p[1].line, column=p[1].column)
-
-def p_salida_mix1(p):
-    """salida : CADENA INSERCION expresion"""
-    p[0] = ASTNode(
-        "SALIDA_MIXTA",
-        [ASTNode("SALIDA_CADENA", value=p[1], line=p.lineno(1), column=p.lexpos(1)), p[3]],
-        line=p.lineno(1), column=p.lexpos(1),
-    )
-
-def p_salida_mix2(p):
-    """salida : expresion INSERCION CADENA"""
-    p[0] = ASTNode(
-        "SALIDA_MIXTA",
-        [p[1], ASTNode("SALIDA_CADENA", value=p[3], line=p.lineno(3), column=p.lexpos(3))],
-        line=p[1].line, column=p[1].column,
-    )
+def p_elemento_salida_expresion(p):
+    """elemento_salida : expresion"""
+    p[0] = p[1]
 
 def p_expresion_simple_only(p):
     """expresion : expresion_simple"""
@@ -528,12 +544,23 @@ def p_suma_op(p):
     p[0] = ASTNode("SUMA_OP", value=p[1], line=p.lineno(1), column=p.lexpos(1))
 
 def p_termino_mult(p):
-    """termino : termino mult_op factor"""
+    """termino : termino mult_op unario"""
     # '*', '/', '%' ligan más fuerte que '+'/'-' por estar en un nivel inferior.
     p[0] = ASTNode("OPERACION", [p[1], p[3]], value=p[2].value, line=p[2].line, column=p[2].column)
 
-def p_termino_factor(p):
-    """termino : factor"""
+def p_termino_unario(p):
+    """termino : unario"""
+    p[0] = p[1]
+
+# Menos unario: -x, -5, a * -b. Está por encima de '^' (factor), así que
+# -x ^ 2 = -(x ^ 2), como en matemáticas.
+def p_unario_menos(p):
+    """unario : MENOS unario"""
+    op = ASTNode("SUMA_OP", value="-", line=p.lineno(1), column=p.lexpos(1))
+    p[0] = ASTNode("COMPONENTE_UNARIO", [op, p[2]], line=p.lineno(1), column=p.lexpos(1))
+
+def p_unario_factor(p):
+    """unario : factor"""
     p[0] = p[1]
 
 def p_mult_op(p):

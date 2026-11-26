@@ -1,0 +1,18 @@
+main {
+  // Ejercicio selectivo: el mayor de tres numeros reales (pueden ser iguales)
+  float a, b, c, mayor;
+  cin >> a >> b >> c;
+  if a >= b && a >= c then
+    mayor = a;
+  else
+    if b >= c then
+      mayor = b;
+    else
+      mayor = c;
+    end
+  end
+  cout << "El mayor es: " << mayor;
+  if a == b && b == c then
+    cout << "Los tres numeros son iguales";
+  end
+}

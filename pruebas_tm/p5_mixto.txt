@@ -1,0 +1,24 @@
+main {
+  int n, a, b, t, k;
+  float x = 2.5;
+  int limite = 50;
+  cin >> n;
+  a = 0;
+  b = 1;
+  k = 0;
+  cout << "Fibonacci:";
+  while k < n && a <= limite
+    cout << a;
+    t = a + b;
+    a = b;
+    b = t;
+    k = k + 1;
+  end
+  x = x * k;
+  cout << "x * k = " << x;
+  if k % 2 == 0 then
+    cout << k << " es par";
+  else
+    cout << k << " es impar";
+  end
+}
