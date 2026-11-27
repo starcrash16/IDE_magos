@@ -994,12 +994,14 @@ def ejecutar_programa(self):
     # Se pueden teclear varios valores de una vez (separados por espacios o comas);
     # cada IN consume el siguiente y solo se vuelve a preguntar cuando se acaban.
     pendientes = []
+    ultimo_mensaje_out = [""]
 
     def entrada(prompt):
         while not pendientes:
+            encabezado = f"{ultimo_mensaje_out[0]}\n" if ultimo_mensaje_out[0] else ""
             texto, ok = QInputDialog.getText(
                 self, "Entrada para la TM (IN)",
-                f"{prompt}\n(puedes escribir varios valores separados por espacios)")
+                f"{encabezado}{prompt}\n(puedes escribir varios valores separados por espacios)")
             if not ok:
                 return None
             pendientes.extend(texto.replace(",", " ").split())
@@ -1015,6 +1017,10 @@ def ejecutar_programa(self):
 
     def salida(texto):
         _consola_escribir(self, texto, "#ffd700")
+        lineas = [l.strip() for l in self.consola_ejecucion.toPlainText().splitlines()
+                  if l.strip() and not l.strip().startswith("TM ▸") and not l.strip().startswith("[IN]")]
+        if lineas:
+            ultimo_mensaje_out[0] = lineas[-1]
 
     def progreso(pasos):
         # Mantiene la interfaz viva en ejecuciones largas y atiende "Detener".

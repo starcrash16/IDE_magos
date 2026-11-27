@@ -1,0 +1,36 @@
+main {
+  // Ejercicio 4 (Repetitivo 1): Conteo de votos de 4 candidatos (termina con 0)
+  int voto, c1, c2, c3, c4, total;
+  c1 = 0;
+  c2 = 0;
+  c3 = 0;
+  c4 = 0;
+  total = 0;
+  cout << "Ingrese el voto (1..4 para candidato, 0 para terminar):";
+  cin >> voto;
+  while voto != 0
+    if voto == 1 then
+      c1 = c1 + 1;
+    end
+    if voto == 2 then
+      c2 = c2 + 1;
+    end
+    if voto == 3 then
+      c3 = c3 + 1;
+    end
+    if voto == 4 then
+      c4 = c4 + 1;
+    end
+    total = total + 1;
+    cout << "Ingrese el siguiente voto (1..4, o 0 para terminar):";
+    cin >> voto;
+  end
+  cout << "--- Resultados de la eleccion ---";
+  if total > 0 then
+    cout << "Candidato 1: " << c1 << " votos (" << c1 * 100.0 / total << "%)";
+    cout << "Candidato 2: " << c2 << " votos (" << c2 * 100.0 / total << "%)";
+    cout << "Candidato 3: " << c3 << " votos (" << c3 * 100.0 / total << "%)";
+    cout << "Candidato 4: " << c4 << " votos (" << c4 * 100.0 / total << "%)";
+  end
+  cout << "Total de votos emitidos: " << total;
+}

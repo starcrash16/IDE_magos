@@ -1,0 +1,22 @@
+// Código intermedio de tres direcciones (.ci)
+// Salida didáctica: no es la entrada de la TM
+    write "Ingrese el valor de A:"
+    writeln
+    read a
+    write "Ingrese el valor de B:"
+    writeln
+    read b
+    t1 = a + b
+    t2 = t1 ^ 2
+    t3 = (float) t2
+    t4 = t3 / 3.0
+    r = t4
+    write "Valores ingresados -> A = "
+    write a
+    write ", B = "
+    write b
+    writeln
+    write "Resultado: (A + B)^2 / 3 = "
+    write r
+    writeln
+    halt

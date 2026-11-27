@@ -1,9 +1,0 @@
-main {
-  // Ejercicio secuencial: matricula y promedio de 5 calificaciones
-  int id;
-  float c1, c2, c3, c4, c5, prom;
-  cin >> id >> c1 >> c2 >> c3 >> c4 >> c5;
-  prom = (c1 + c2 + c3 + c4 + c5) / 5;
-  cout << "Matricula: " << id;
-  cout << "Promedio: " << prom;
-}

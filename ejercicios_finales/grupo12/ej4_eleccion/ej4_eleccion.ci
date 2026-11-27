@@ -1,0 +1,89 @@
+// Código intermedio de tres direcciones (.ci)
+// Salida didáctica: no es la entrada de la TM
+    c1 = 0
+    c2 = 0
+    c3 = 0
+    c4 = 0
+    total = 0
+    write "Ingrese el voto (1..4 para candidato, 0 para terminar):"
+    writeln
+    read voto
+L1:
+    t1 = voto != 0
+    if_false t1 goto L2
+    t2 = voto == 1
+    if_false t2 goto L3
+    t3 = c1 + 1
+    c1 = t3
+L3:
+    t4 = voto == 2
+    if_false t4 goto L4
+    t5 = c2 + 1
+    c2 = t5
+L4:
+    t6 = voto == 3
+    if_false t6 goto L5
+    t7 = c3 + 1
+    c3 = t7
+L5:
+    t8 = voto == 4
+    if_false t8 goto L6
+    t9 = c4 + 1
+    c4 = t9
+L6:
+    t10 = total + 1
+    total = t10
+    write "Ingrese el siguiente voto (1..4, o 0 para terminar):"
+    writeln
+    read voto
+    goto L1
+L2:
+    write "--- Resultados de la eleccion ---"
+    writeln
+    t11 = total > 0
+    if_false t11 goto L7
+    write "Candidato 1: "
+    write c1
+    write " votos ("
+    t12 = (float) c1
+    t13 = t12 * 100.0
+    t14 = (float) total
+    t15 = t13 / t14
+    write t15
+    write "%)"
+    writeln
+    write "Candidato 2: "
+    write c2
+    write " votos ("
+    t16 = (float) c2
+    t17 = t16 * 100.0
+    t18 = (float) total
+    t19 = t17 / t18
+    write t19
+    write "%)"
+    writeln
+    write "Candidato 3: "
+    write c3
+    write " votos ("
+    t20 = (float) c3
+    t21 = t20 * 100.0
+    t22 = (float) total
+    t23 = t21 / t22
+    write t23
+    write "%)"
+    writeln
+    write "Candidato 4: "
+    write c4
+    write " votos ("
+    t24 = (float) c4
+    t25 = t24 * 100.0
+    t26 = (float) total
+    t27 = t25 / t26
+    write t27
+    write "%)"
+    writeln
+L7:
+    write "Total de votos emitidos: "
+    write total
+    writeln
+    halt

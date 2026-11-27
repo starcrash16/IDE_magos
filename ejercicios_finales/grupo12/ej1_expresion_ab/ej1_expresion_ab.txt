@@ -1,0 +1,12 @@
+main {
+  // Ejercicio 1 (Secuencial): Calcular (A + B)^2 / 3
+  int a, b;
+  float r;
+  cout << "Ingrese el valor de A:";
+  cin >> a;
+  cout << "Ingrese el valor de B:";
+  cin >> b;
+  r = (a + b) ^ 2 / 3.0;
+  cout << "Valores ingresados -> A = " << a << ", B = " << b;
+  cout << "Resultado: (A + B)^2 / 3 = " << r;
+}

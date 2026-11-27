@@ -3,7 +3,10 @@ venv/
 **/*.pyc
 
 *.zip
+EjericiosFinalesCompisII.pdf
 
 # Salidas generadas por el compilador (se regeneran al compilar)
 *.tm
 *.ci
+!ejercicios_finales/grupo12/**/*.tm
+!ejercicios_finales/grupo12/**/*.ci

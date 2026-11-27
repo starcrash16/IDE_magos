@@ -1,1400 +1,226 @@
 {
- "grupos": {
-  "1": [
-   {
-    "archivo": "grupo01/ej1_orden_inverso.txt",
-    "ejercicio": "orden_inverso"
-   },
-   {
-    "archivo": "grupo01/ej2_positivo_negativo_nulo.txt",
-    "ejercicio": "positivo_negativo_nulo"
-   },
-   {
-    "archivo": "grupo01/ej3_orden_creciente.txt",
-    "ejercicio": "orden_creciente"
-   },
-   {
-    "archivo": "grupo01/ej4_fibonacci.txt",
-    "ejercicio": "fibonacci"
-   },
-   {
-    "archivo": "grupo01/ej5_lluvias.txt",
-    "ejercicio": "lluvias"
-   }
-  ],
-  "2": [
-   {
-    "archivo": "grupo02/ej1_promedio_alumno.txt",
-    "ejercicio": "promedio_alumno"
-   },
-   {
-    "archivo": "grupo02/ej2_grillo.txt",
-    "ejercicio": "grillo"
-   },
-   {
-    "archivo": "grupo02/ej3_impuesto.txt",
-    "ejercicio": "impuesto"
-   },
-   {
-    "archivo": "grupo02/ej4_llamadas.txt",
-    "ejercicio": "llamadas"
-   },
-   {
-    "archivo": "grupo02/ej5_vinos.txt",
-    "ejercicio": "vinos"
-   }
-  ],
-  "3": [
-   {
-    "archivo": "grupo03/ej1_rectangulo.txt",
-    "ejercicio": "rectangulo"
-   },
-   {
-    "archivo": "grupo03/ej2_descendente.txt",
-    "ejercicio": "descendente"
-   },
-   {
-    "archivo": "grupo03/ej3_mayor_tres_reales.txt",
-    "ejercicio": "mayor_tres_reales"
-   },
-   {
-    "archivo": "grupo03/ej4_serie_potencias.txt",
-    "ejercicio": "serie_potencias"
-   },
-   {
-    "archivo": "grupo03/ej5_fabricas.txt",
-    "ejercicio": "fabricas"
-   }
-  ],
-  "4": [
-   {
-    "archivo": "grupo04/ej1_dinosaurio.txt",
-    "ejercicio": "dinosaurio"
-   },
-   {
-    "archivo": "grupo04/ej2_funcion_val.txt",
-    "ejercicio": "funcion_val"
-   },
-   {
-    "archivo": "grupo04/ej3_horas_extra.txt",
-    "ejercicio": "horas_extra"
-   },
-   {
-    "archivo": "grupo04/ej4_ventas.txt",
-    "ejercicio": "ventas"
-   },
-   {
-    "archivo": "grupo04/ej5_estadio.txt",
-    "ejercicio": "estadio"
-   }
-  ],
-  "5": [
-   {
-    "archivo": "grupo05/ej1_cilindro.txt",
-    "ejercicio": "cilindro"
-   },
-   {
-    "archivo": "grupo05/ej2_aumento_sueldo.txt",
-    "ejercicio": "aumento_sueldo"
-   },
-   {
-    "archivo": "grupo05/ej3_facultades.txt",
-    "ejercicio": "facultades"
-   },
-   {
-    "archivo": "grupo05/ej4_mayor_menor.txt",
-    "ejercicio": "mayor_menor"
-   },
-   {
-    "archivo": "grupo05/ej5_vinos.txt",
-    "ejercicio": "vinos"
-   }
-  ],
-  "6": [
-   {
-    "archivo": "grupo06/ej1_segundos_dias.txt",
-    "ejercicio": "segundos_dias"
-   },
-   {
-    "archivo": "grupo06/ej2_aprobado.txt",
-    "ejercicio": "aprobado"
-   },
-   {
-    "archivo": "grupo06/ej3_hospital.txt",
-    "ejercicio": "hospital"
-   },
-   {
-    "archivo": "grupo06/ej4_serie_alternante.txt",
-    "ejercicio": "serie_alternante"
-   },
-   {
-    "archivo": "grupo06/ej5_fabricas.txt",
-    "ejercicio": "fabricas"
-   }
-  ],
-  "7": [
-   {
-    "archivo": "grupo07/ej1_expresion_ab.txt",
-    "ejercicio": "expresion_ab"
-   },
-   {
-    "archivo": "grupo07/ej2_positivo_negativo_nulo.txt",
-    "ejercicio": "positivo_negativo_nulo"
-   },
-   {
-    "archivo": "grupo07/ej3_creciente_imprimir.txt",
-    "ejercicio": "creciente_imprimir"
-   },
-   {
-    "archivo": "grupo07/ej4_eleccion.txt",
-    "ejercicio": "eleccion"
-   },
-   {
-    "archivo": "grupo07/ej5_fabricas.txt",
-    "ejercicio": "fabricas"
-   }
-  ],
-  "8": [
-   {
-    "archivo": "grupo08/ej1_cambio.txt",
-    "ejercicio": "cambio"
-   },
-   {
-    "archivo": "grupo08/ej2_expresion_pq.txt",
-    "ejercicio": "expresion_pq"
-   },
-   {
-    "archivo": "grupo08/ej3_descuento.txt",
-    "ejercicio": "descuento"
-   },
-   {
-    "archivo": "grupo08/ej4_contar_ceros.txt",
-    "ejercicio": "contar_ceros"
-   },
-   {
-    "archivo": "grupo08/ej5_vinos.txt",
-    "ejercicio": "vinos"
-   }
-  ],
-  "9": [
-   {
-    "archivo": "grupo09/ej1_cilindro.txt",
-    "ejercicio": "cilindro"
-   },
-   {
-    "archivo": "grupo09/ej2_grillo.txt",
-    "ejercicio": "grillo"
-   },
-   {
-    "archivo": "grupo09/ej3_impuesto.txt",
-    "ejercicio": "impuesto"
-   },
-   {
-    "archivo": "grupo09/ej4_primos.txt",
-    "ejercicio": "primos"
-   },
-   {
-    "archivo": "grupo09/ej5_lluvias.txt",
-    "ejercicio": "lluvias"
-   }
-  ],
-  "10": [
-   {
-    "archivo": "grupo10/ej1_rectangulo.txt",
-    "ejercicio": "rectangulo"
-   },
-   {
-    "archivo": "grupo10/ej2_aumento_categoria.txt",
-    "ejercicio": "aumento_categoria"
-   },
-   {
-    "archivo": "grupo10/ej3_mayor_tres_reales.txt",
-    "ejercicio": "mayor_tres_reales"
-   },
-   {
-    "archivo": "grupo10/ej4_perfectos.txt",
-    "ejercicio": "perfectos"
-   },
-   {
-    "archivo": "grupo10/ej5_estadio.txt",
-    "ejercicio": "estadio"
-   }
-  ],
-  "11": [
-   {
-    "archivo": "grupo11/ej1_cambio.txt",
-    "ejercicio": "cambio"
-   },
-   {
-    "archivo": "grupo11/ej2_aumento_categoria.txt",
-    "ejercicio": "aumento_categoria"
-   },
-   {
-    "archivo": "grupo11/ej3_llamada_zona.txt",
-    "ejercicio": "llamada_zona"
-   },
-   {
-    "archivo": "grupo11/ej4_ulam.txt",
-    "ejercicio": "ulam"
-   },
-   {
-    "archivo": "grupo11/ej5_lluvias.txt",
-    "ejercicio": "lluvias"
-   }
-  ],
-  "12": [
-   {
-    "archivo": "grupo12/ej1_expresion_ab.txt",
-    "ejercicio": "expresion_ab"
-   },
-   {
-    "archivo": "grupo12/ej2_expresion_pq.txt",
-    "ejercicio": "expresion_pq"
-   },
-   {
-    "archivo": "grupo12/ej3_descuento.txt",
-    "ejercicio": "descuento"
-   },
-   {
-    "archivo": "grupo12/ej4_eleccion.txt",
-    "ejercicio": "eleccion"
-   },
-   {
-    "archivo": "grupo12/ej5_estadio.txt",
-    "ejercicio": "estadio"
-   }
-  ]
- },
- "ejercicios": {
-  "orden_inverso": [
-   {
-    "entradas": [
-     "1",
-     "2",
-     "3",
-     "4"
-    ],
-    "salida": [
-     "Orden inverso: 4 3 2 1"
-    ]
-   },
-   {
-    "entradas": [
-     "10",
-     "-5",
-     "0",
-     "7"
-    ],
-    "salida": [
-     "Orden inverso: 7 0 -5 10"
-    ]
-   }
-  ],
-  "positivo_negativo_nulo": [
-   {
-    "entradas": [
-     "5"
-    ],
-    "salida": [
-     "positivo=0"
-    ]
-   },
-   {
-    "entradas": [
-     "-3"
-    ],
-    "salida": [
-     "negativo=1"
-    ]
-   },
-   {
-    "entradas": [
-     "0"
-    ],
-    "salida": [
-     "nulo=2"
-    ]
-   }
-  ],
-  "orden_creciente": [
-   {
-    "entradas": [
-     "1",
-     "2",
-     "3"
-    ],
-    "salida": [
-     "creciente=1"
-    ]
-   },
-   {
-    "entradas": [
-     "3",
-     "2",
-     "1"
-    ],
-    "salida": [
-     "No=0"
-    ]
-   },
-   {
-    "entradas": [
-     "1",
-     "5",
-     "5"
-    ],
-    "salida": [
-     "No=0"
-    ]
-   }
-  ],
-  "fibonacci": [
-   {
-    "entradas": [
-     "10"
-    ],
-    "salida": [
-     "Termino 10 de Fibonacci: 34"
-    ]
-   },
-   {
-    "entradas": [
-     "1"
-    ],
-    "salida": [
-     "Termino 1 de Fibonacci: 0"
-    ]
-   },
-   {
-    "entradas": [
-     "2"
-    ],
-    "salida": [
-     "Termino 2 de Fibonacci: 1"
-    ]
-   }
-  ],
-  "lluvias": [
-   {
-    "entradas": [
-     "10",
-     "61",
-     "99",
-     "20",
-     "62",
-     "98",
-     "30",
-     "63",
-     "97",
-     "40",
-     "64",
-     "96",
-     "50",
-     "65",
-     "95",
-     "60",
-     "66",
-     "94",
-     "70",
-     "67",
-     "5",
-     "80",
-     "68",
-     "92",
-     "90",
-     "69",
-     "91",
-     "100",
-     "70",
-     "90",
-     "110",
-     "71",
-     "89",
-     "120",
-     "72",
-     "88"
-    ],
-    "salida": [
-     "a) Promedio anual region CENTRO: 66.5",
-     "b) Menor lluvia region SUR: mes 7 con 5.0",
-     "c) Region con mayor lluvia anual: SUR (1034.0)"
-    ]
-   }
-  ],
-  "promedio_alumno": [
-   {
-    "entradas": [
-     "12345",
-     "8.5",
-     "9",
-     "10",
-     "7",
-     "6"
-    ],
-    "salida": [
-     "Matricula: 12345",
-     "Promedio: 8.1"
-    ]
-   }
-  ],
-  "grillo": [
-   {
-    "entradas": [
-     "100"
-    ],
-    "salida": [
-     "Temperatura: 65.0 grados Fahrenheit"
-    ]
-   },
-   {
-    "entradas": [
-     "10"
-    ],
-    "salida": [
-     "Temperatura: 42.5 grados Fahrenheit"
-    ]
-   },
-   {
-    "entradas": [
-     "-5"
-    ],
-    "salida": [
-     "Dato invalido: el numero de sonidos no puede ser negativo"
-    ]
-   }
-  ],
-  "impuesto": [
-   {
-    "entradas": [
-     "15"
-    ],
-    "salida": [
-     "Impuesto: 0.0",
-     "Precio total: 15.0"
-    ]
-   },
-   {
-    "entradas": [
-     "30"
-    ],
-    "salida": [
-     "Impuesto: 3.0",
-     "Precio total: 33.0"
-    ]
-   },
-   {
-    "entradas": [
-     "100"
-    ],
-    "salida": [
-     "Impuesto: 30.0",
-     "Precio total: 130.0"
-    ]
-   },
-   {
-    "entradas": [
-     "600"
-    ],
-    "salida": [
-     "Impuesto: 286.0",
-     "Precio total: 886.0"
-    ]
-   }
-  ],
-  "llamadas": [
-   {
-    "entradas": [
-     "1",
-     "5",
-     "2",
-     "2",
-     "3",
-     "4",
-     "2",
-     "6",
-     "0"
-    ],
-    "salida": [
-     "Llamada tipo 1, 5 min: $13.65",
-     "Llamada tipo 2, 2 min: $1.2",
-     "Llamada tipo 3, 4 min: $0.0",
-     "Llamada tipo 2, 6 min: $2.64",
-     "Total a pagar: $17.49"
-    ]
-   }
-  ],
-  "vinos": [
-   {
-    "entradas": [
-     "3",
-     "10",
-     "20",
-     "30",
-     "40",
-     "50",
-     "5",
-     "25",
-     "0",
-     "10",
-     "10",
-     "1",
-     "2",
-     "3",
-     "4",
-     "5"
-    ],
-    "salida": [
-     "b) Total producido en el anio 1: 150",
-     "b) Total producido en el anio 2: 50",
-     "d) En el anio 2 no se produjo vino tipo 3",
-     "b) Total producido en el anio 3: 15",
-     "a) Total tipo 1: 16",
-     "a) Total tipo 2: 47",
-     "a) Total tipo 3: 33",
-     "a) Total tipo 4: 54",
-     "a) Total tipo 5: 65",
-     "c) Mayor produccion de tipo 2: anio 2 con 25 litros"
-    ]
-   }
-  ],
-  "rectangulo": [
-   {
-    "entradas": [
-     "3",
-     "4.5"
-    ],
-    "salida": [
-     "Perimetro: 15.0",
-     "Area: 13.5"
-    ]
-   }
-  ],
-  "descendente": [
-   {
-    "entradas": [
-     "3",
-     "7",
-     "5"
-    ],
-    "salida": [
-     "7 5 3"
-    ]
-   },
-   {
-    "entradas": [
-     "9",
-     "1",
-     "4"
-    ],
-    "salida": [
-     "9 4 1"
-    ]
-   },
-   {
-    "entradas": [
-     "1",
-     "2",
-     "3"
-    ],
-    "salida": [
-     "3 2 1"
-    ]
-   },
-   {
-    "entradas": [
-     "5",
-     "3",
-     "8"
-    ],
-    "salida": [
-     "8 5 3"
-    ]
-   }
-  ],
-  "mayor_tres_reales": [
-   {
-    "entradas": [
-     "2.5",
-     "7.1",
-     "7.1"
-    ],
-    "salida": [
-     "El mayor es: 7.1"
-    ]
-   },
-   {
-    "entradas": [
-     "3",
-     "3",
-     "3"
-    ],
-    "salida": [
-     "El mayor es: 3.0",
-     "Los tres numeros son iguales"
-    ]
-   },
-   {
-    "entradas": [
-     "-1.5",
-     "-4",
-     "-2"
-    ],
-    "salida": [
-     "El mayor es: -1.5"
-    ]
-   }
-  ],
-  "serie_potencias": [
-   {
-    "entradas": [
-     "4"
-    ],
-    "salida": [
-     "Suma de la serie: 288"
-    ]
-   },
-   {
-    "entradas": [
-     "5"
-    ],
-    "salida": [
-     "Suma de la serie: 3413"
-    ]
-   },
-   {
-    "entradas": [
-     "1"
-    ],
-    "salida": [
-     "Suma de la serie: 1"
-    ]
-   }
-  ],
-  "fabricas": [
-   {
-    "entradas": [
-     "2",
-     "101",
-     "1000000",
-     "1000000",
-     "1000000",
-     "1000000",
-     "1000000",
-     "1000000",
-     "3500000",
-     "1000000",
-     "1000000",
-     "1000000",
-     "1000000",
-     "1000000",
-     "202",
-     "2000000",
-     "2000000",
-     "2000000",
-     "2000000",
-     "2000000",
-     "2000000",
-     "2000000",
-     "2000000",
-     "2000000",
-     "2000000",
-     "2000000",
-     "2000000"
-    ],
-    "salida": [
-     "iii) La fabrica 101 supero los $3000000 en julio (3500000.0)",
-     "i) Total anual de la fabrica 101: 14500000.0",
-     "i) Total anual de la fabrica 202: 24000000.0",
-     "ii) La fabrica que mas produjo: 202 con 24000000.0"
-    ]
-   }
-  ],
-  "dinosaurio": [
-   {
-    "entradas": [
-     "1000",
-     "50"
-    ],
-    "salida": [
-     "Peso: 453.592 kg",
-     "Longitud: 15.24 m"
-    ]
-   }
-  ],
-  "funcion_val": [
-   {
-    "entradas": [
-     "1",
-     "5"
-    ],
-    "salida": [
-     "VAL = 500.0"
-    ]
-   },
-   {
-    "entradas": [
-     "2",
-     "2"
-    ],
-    "salida": [
-     "VAL = 10000.0"
-    ]
-   },
-   {
-    "entradas": [
-     "3",
-     "8"
-    ],
-    "salida": [
-     "VAL = 12.5"
-    ]
-   },
-   {
-    "entradas": [
-     "7",
-     "3"
-    ],
-    "salida": [
-     "VAL = 0.0"
-    ]
-   }
-  ],
-  "horas_extra": [
-   {
-    "entradas": [
-     "2",
-     "1000",
-     "10"
-    ],
-    "salida": [
-     "Total a pagar: 1380.0"
-    ]
-   },
-   {
-    "entradas": [
-     "4",
-     "2000",
-     "40"
-    ],
-    "salida": [
-     "Total a pagar: 4100.0"
-    ]
-   },
-   {
-    "entradas": [
-     "5",
-     "1500",
-     "10"
-    ],
-    "salida": [
-     "Total a pagar: 1500.0"
-    ]
-   }
-  ],
-  "ventas": [
-   {
-    "entradas": [
-     "5",
-     "150",
-     "200",
-     "250",
-     "399.5",
-     "500"
-    ],
-    "salida": [
-     "Ventas de $200 o menos: 2 (total $350.0)",
-     "Ventas mayores a $200 y menores a $400: 2 (total $649.5)",
-     "Ventas de $400 o mas: 1 (total $500.0)"
-    ]
-   }
-  ],
-  "estadio": [
-   {
-    "entradas": [
-     "100",
-     "80",
-     "60",
-     "40",
-     "20",
-     "1",
-     "2",
-     "3",
-     "5",
-     "1",
-     "1",
-     "5",
-     "10",
-     "-1",
-     "-1"
-    ],
-    "salida": [
-     "Venta: clave 1, cantidad 2, importe $200.0",
-     "Venta: clave 3, cantidad 5, importe $300.0",
-     "Venta: clave 1, cantidad 1, importe $100.0",
-     "Venta: clave 5, cantidad 10, importe $200.0",
-     "Boletos localidad 1: 3",
-     "Boletos localidad 2: 0",
-     "Boletos localidad 3: 5",
-     "Boletos localidad 4: 0",
-     "Boletos localidad 5: 10",
-     "Recaudacion total: $800.0"
-    ]
-   }
-  ],
-  "cilindro": [
-   {
-    "entradas": [
-     "3",
-     "2"
-    ],
-    "salida": [
-     "Area: 37.6992",
-     "Volumen: 56.5488"
-    ]
-   }
-  ],
-  "aumento_sueldo": [
-   {
-    "entradas": [
-     "800"
-    ],
-    "salida": [
-     "Nuevo sueldo: 920.0"
-    ]
-   },
-   {
-    "entradas": [
-     "2000"
-    ],
-    "salida": [
-     "Nuevo sueldo: 2240.0"
-    ]
-   }
-  ],
-  "facultades": [
-   {
-    "entradas": [
-     "1001",
-     "1",
-     "6",
-     "9.0"
-    ],
-    "salida": [
-     "Matricula: 1001  Carrera: 1  Aceptado=1"
-    ]
-   },
-   {
-    "entradas": [
-     "1002",
-     "2",
-     "6",
-     "9.0"
-    ],
-    "salida": [
-     "Matricula: 1002  Carrera: 2  No aceptado=0"
-    ]
-   },
-   {
-    "entradas": [
-     "1003",
-     "3",
-     "7",
-     "8.6"
-    ],
-    "salida": [
-     "Matricula: 1003  Carrera: 3  Aceptado=1"
-    ]
-   },
-   {
-    "entradas": [
-     "1004",
-     "4",
-     "7",
-     "8.5"
-    ],
-    "salida": [
-     "Matricula: 1004  Carrera: 4  No aceptado=0"
-    ]
-   }
-  ],
-  "mayor_menor": [
-   {
-    "entradas": [
-     "5",
-     "4",
-     "-2",
-     "9",
-     "0",
-     "7"
-    ],
-    "salida": [
-     "Mayor: 9",
-     "Menor: -2"
-    ]
-   },
-   {
-    "entradas": [
-     "1",
-     "42"
-    ],
-    "salida": [
-     "Mayor: 42",
-     "Menor: 42"
-    ]
-   }
-  ],
-  "segundos_dias": [
-   {
-    "entradas": [
-     "2"
-    ],
-    "salida": [
-     "2 dias tienen 172800 segundos"
-    ]
-   },
-   {
-    "entradas": [
-     "7"
-    ],
-    "salida": [
-     "7 dias tienen 604800 segundos"
-    ]
-   }
-  ],
-  "aprobado": [
-   {
-    "entradas": [
-     "8"
-    ],
-    "salida": [
-     "aprobado=1"
-    ]
-   },
-   {
-    "entradas": [
-     "9.5"
-    ],
-    "salida": [
-     "aprobado=1"
-    ]
-   },
-   {
-    "entradas": [
-     "7.5"
-    ],
-    "salida": [
-     "reprobado=0"
-    ]
-   }
-  ],
-  "hospital": [
-   {
-    "entradas": [
-     "2",
-     "18",
-     "10"
-    ],
-    "salida": [
-     "Costo total del paciente: $176.0"
-    ]
-   },
-   {
-    "entradas": [
-     "4",
-     "30",
-     "3"
-    ],
-    "salida": [
-     "Costo total del paciente: $96.0"
-    ]
-   },
-   {
-    "entradas": [
-     "9",
-     "30",
-     "3"
-    ],
-    "salida": [
-     "Tipo de enfermedad invalido"
-    ]
-   }
-  ],
-  "serie_alternante": [
-   {
-    "entradas": [
-     "4"
-    ],
-    "salida": [
-     "Resultado de la serie: 0.583333"
-    ]
-   },
-   {
-    "entradas": [
-     "1"
-    ],
-    "salida": [
-     "Resultado de la serie: 1.0"
-    ]
-   },
-   {
-    "entradas": [
-     "2"
-    ],
-    "salida": [
-     "Resultado de la serie: 0.5"
-    ]
-   }
-  ],
-  "expresion_ab": [
-   {
-    "entradas": [
-     "2",
-     "3"
-    ],
-    "salida": [
-     "(A + B)^2 / 3 = 8.333333"
-    ]
-   },
-   {
-    "entradas": [
-     "1",
-     "2"
-    ],
-    "salida": [
-     "(A + B)^2 / 3 = 3.0"
-    ]
-   }
-  ],
-  "creciente_imprimir": [
-   {
-    "entradas": [
-     "5",
-     "1",
-     "3"
-    ],
-    "salida": [
-     "1 3 5"
-    ]
-   },
-   {
-    "entradas": [
-     "3",
-     "3",
-     "1"
-    ],
-    "salida": [
-     "1 3 3"
-    ]
-   },
-   {
-    "entradas": [
-     "1",
-     "2",
-     "3"
-    ],
-    "salida": [
-     "1 2 3"
-    ]
-   },
-   {
-    "entradas": [
-     "9",
-     "8",
-     "7"
-    ],
-    "salida": [
-     "7 8 9"
-    ]
-   }
-  ],
-  "eleccion": [
-   {
-    "entradas": [
-     "1",
-     "3",
-     "1",
-     "4",
-     "2",
-     "2",
-     "1",
-     "4",
-     "1",
-     "1",
-     "1",
-     "2",
-     "1",
-     "3",
-     "1",
-     "4",
-     "0"
-    ],
-    "salida": [
-     "Candidato 1: 8 votos, 50.0%",
-     "Candidato 2: 3 votos, 18.75%",
-     "Candidato 3: 2 votos, 12.5%",
-     "Candidato 4: 3 votos, 18.75%",
-     "Total de votantes: 16"
-    ]
-   }
-  ],
-  "cambio": [
-   {
-    "entradas": [
-     "37.5",
-     "50"
-    ],
-    "salida": [
-     "Cambio: $12.5"
-    ]
-   },
-   {
-    "entradas": [
-     "99.99",
-     "100"
-    ],
-    "salida": [
-     "Cambio: $0.01"
-    ]
-   }
-  ],
-  "expresion_pq": [
-   {
-    "entradas": [
-     "2",
-     "3"
-    ],
-    "salida": [
-     "P^3 + Q^4 - 2*P^2 = 81",
-     "P y Q satisfacen la expresion"
-    ]
-   },
-   {
-    "entradas": [
-     "5",
-     "5"
-    ],
-    "salida": [
-     "P^3 + Q^4 - 2*P^2 = 700",
-     "P y Q no satisfacen la expresion"
-    ]
-   }
-  ],
-  "descuento": [
-   {
-    "entradas": [
-     "400"
-    ],
-    "salida": [
-     "Total a pagar: $400.0"
-    ]
-   },
-   {
-    "entradas": [
-     "1000"
-    ],
-    "salida": [
-     "Total a pagar: $950.0"
-    ]
-   },
-   {
-    "entradas": [
-     "5000"
-    ],
-    "salida": [
-     "Total a pagar: $4450.0"
-    ]
-   },
-   {
-    "entradas": [
-     "10000"
-    ],
-    "salida": [
-     "Total a pagar: $8200.0"
-    ]
-   },
-   {
-    "entradas": [
-     "20000"
-    ],
-    "salida": [
-     "Total a pagar: $15000.0"
-    ]
-   }
-  ],
-  "contar_ceros": [
-   {
-    "entradas": [
-     "5",
-     "0",
-     "3",
-     "0",
-     "0",
-     "-1"
-    ],
-    "salida": [
-     "Cantidad de ceros: 3"
-    ]
-   },
-   {
-    "entradas": [
-     "-1"
-    ],
-    "salida": [
-     "Cantidad de ceros: 0"
-    ]
-   }
-  ],
-  "primos": [
-   {
-    "entradas": [
-     "20"
-    ],
-    "salida": [
-     "2",
-     "3",
-     "5",
-     "7",
-     "11",
-     "13",
-     "17",
-     "19",
-     "Primos menores a 20: 8"
-    ]
-   },
-   {
-    "entradas": [
-     "2"
-    ],
-    "salida": [
-     "Primos menores a 2: 0"
-    ]
-   }
-  ],
-  "aumento_categoria": [
-   {
-    "entradas": [
-     "1",
-     "1000"
-    ],
-    "salida": [
-     "Categoria: 1  Nuevo sueldo: 1150.0"
-    ]
-   },
-   {
-    "entradas": [
-     "3",
-     "2000"
-    ],
-    "salida": [
-     "Categoria: 3  Nuevo sueldo: 2160.0"
-    ]
-   },
-   {
-    "entradas": [
-     "4",
-     "1000"
-    ],
-    "salida": [
-     "Categoria: 4  Nuevo sueldo: 1070.0"
-    ]
-   },
-   {
-    "entradas": [
-     "7",
-     "500"
-    ],
-    "salida": [
-     "Categoria invalida: sin aumento",
-     "Categoria: 7  Nuevo sueldo: 500.0"
-    ]
-   }
-  ],
-  "perfectos": [
-   {
-    "entradas": [
-     "100"
-    ],
-    "salida": [
-     "6 es perfecto",
-     "28 es perfecto"
-    ]
-   },
-   {
-    "entradas": [
-     "500"
-    ],
-    "salida": [
-     "6 es perfecto",
-     "28 es perfecto",
-     "496 es perfecto"
-    ]
-   }
-  ],
-  "llamada_zona": [
-   {
-    "entradas": [
-     "18",
-     "10"
-    ],
-    "salida": [
-     "Costo total de la llamada: $45.0"
-    ]
-   },
-   {
-    "entradas": [
-     "25",
-     "3"
-    ],
-    "salida": [
-     "Costo total de la llamada: $18.0"
-    ]
-   },
-   {
-    "entradas": [
-     "15",
-     "7"
-    ],
-    "salida": [
-     "Costo total de la llamada: $15.4"
-    ]
-   },
-   {
-    "entradas": [
-     "99",
-     "5"
-    ],
-    "salida": [
-     "Clave de zona invalida"
-    ]
-   }
-  ],
-  "ulam": [
-   {
-    "entradas": [
-     "26"
-    ],
-    "salida": [
-     "26",
-     "13",
-     "40",
-     "20",
-     "10",
-     "5",
-     "16",
-     "8",
-     "4",
-     "2",
-     "1"
-    ]
-   },
-   {
-    "entradas": [
-     "1"
-    ],
-    "salida": [
-     "1"
-    ]
-   }
-  ]
- }
+  "grupos": {
+    "12": [
+      {
+        "archivo": "grupo12/ej1_expresion_ab/ej1_expresion_ab.txt",
+        "ejercicio": "expresion_ab"
+      },
+      {
+        "archivo": "grupo12/ej2_expresion_pq/ej2_expresion_pq.txt",
+        "ejercicio": "expresion_pq"
+      },
+      {
+        "archivo": "grupo12/ej3_descuento/ej3_descuento.txt",
+        "ejercicio": "descuento"
+      },
+      {
+        "archivo": "grupo12/ej4_eleccion/ej4_eleccion.txt",
+        "ejercicio": "eleccion"
+      },
+      {
+        "archivo": "grupo12/ej5_estadio/ej5_estadio.txt",
+        "ejercicio": "estadio"
+      }
+    ]
+  },
+  "ejercicios": {
+    "expresion_ab": [
+      {
+        "entradas": [
+          "2",
+          "3"
+        ],
+        "salida": [
+          "Ingrese el valor de A:",
+          "Ingrese el valor de B:",
+          "Valores ingresados -> A = 2, B = 3",
+          "Resultado: (A + B)^2 / 3 = 8.333333"
+        ]
+      },
+      {
+        "entradas": [
+          "1",
+          "2"
+        ],
+        "salida": [
+          "Ingrese el valor de A:",
+          "Ingrese el valor de B:",
+          "Valores ingresados -> A = 1, B = 2",
+          "Resultado: (A + B)^2 / 3 = 3.0"
+        ]
+      }
+    ],
+    "expresion_pq": [
+      {
+        "entradas": [
+          "2",
+          "3"
+        ],
+        "salida": [
+          "Ingrese el valor entero de P:",
+          "Ingrese el valor entero de Q:",
+          "Valores ingresados -> P = 2, Q = 3",
+          "Resultado de P^3 + Q^4 - 2*P^2 = 81",
+          "Cumple la condicion (< 680): P = 2 y Q = 3 satisfacen la expresion"
+        ]
+      },
+      {
+        "entradas": [
+          "5",
+          "5"
+        ],
+        "salida": [
+          "Ingrese el valor entero de P:",
+          "Ingrese el valor entero de Q:",
+          "Valores ingresados -> P = 5, Q = 5",
+          "Resultado de P^3 + Q^4 - 2*P^2 = 700",
+          "No cumple la condicion (>= 680): P = 5 y Q = 5 no satisfacen la expresion"
+        ]
+      }
+    ],
+    "descuento": [
+      {
+        "entradas": [
+          "400"
+        ],
+        "salida": [
+          "Ingrese el monto de la compra ($):",
+          "Monto de la compra: $400.0",
+          "Descuento aplicado (0.0%): $0.0",
+          "Total a pagar: $400.0"
+        ]
+      },
+      {
+        "entradas": [
+          "1000"
+        ],
+        "salida": [
+          "Ingrese el monto de la compra ($):",
+          "Monto de la compra: $1000.0",
+          "Descuento aplicado (5.0%): $50.0",
+          "Total a pagar: $950.0"
+        ]
+      },
+      {
+        "entradas": [
+          "5000"
+        ],
+        "salida": [
+          "Ingrese el monto de la compra ($):",
+          "Monto de la compra: $5000.0",
+          "Descuento aplicado (11.0%): $550.0",
+          "Total a pagar: $4450.0"
+        ]
+      },
+      {
+        "entradas": [
+          "10000"
+        ],
+        "salida": [
+          "Ingrese el monto de la compra ($):",
+          "Monto de la compra: $10000.0",
+          "Descuento aplicado (18.0%): $1800.0",
+          "Total a pagar: $8200.0"
+        ]
+      },
+      {
+        "entradas": [
+          "20000"
+        ],
+        "salida": [
+          "Ingrese el monto de la compra ($):",
+          "Monto de la compra: $20000.0",
+          "Descuento aplicado (25.0%): $5000.0",
+          "Total a pagar: $15000.0"
+        ]
+      }
+    ],
+    "eleccion": [
+      {
+        "entradas": [
+          "1",
+          "3",
+          "1",
+          "4",
+          "2",
+          "2",
+          "1",
+          "4",
+          "1",
+          "1",
+          "1",
+          "2",
+          "1",
+          "3",
+          "1",
+          "4",
+          "0"
+        ],
+        "salida": [
+          "Ingrese el voto (1..4 para candidato, 0 para terminar):",
+          "Ingrese el siguiente voto (1..4, o 0 para terminar):",
+          "Ingrese el siguiente voto (1..4, o 0 para terminar):",
+          "Ingrese el siguiente voto (1..4, o 0 para terminar):",
+          "Ingrese el siguiente voto (1..4, o 0 para terminar):",
+          "Ingrese el siguiente voto (1..4, o 0 para terminar):",
+          "Ingrese el siguiente voto (1..4, o 0 para terminar):",
+          "Ingrese el siguiente voto (1..4, o 0 para terminar):",
+          "Ingrese el siguiente voto (1..4, o 0 para terminar):",
+          "Ingrese el siguiente voto (1..4, o 0 para terminar):",
+          "Ingrese el siguiente voto (1..4, o 0 para terminar):",
+          "Ingrese el siguiente voto (1..4, o 0 para terminar):",
+          "Ingrese el siguiente voto (1..4, o 0 para terminar):",
+          "Ingrese el siguiente voto (1..4, o 0 para terminar):",
+          "Ingrese el siguiente voto (1..4, o 0 para terminar):",
+          "Ingrese el siguiente voto (1..4, o 0 para terminar):",
+          "Ingrese el siguiente voto (1..4, o 0 para terminar):",
+          "--- Resultados de la eleccion ---",
+          "Candidato 1: 8 votos (50.0%)",
+          "Candidato 2: 3 votos (18.75%)",
+          "Candidato 3: 2 votos (12.5%)",
+          "Candidato 4: 3 votos (18.75%)",
+          "Total de votos emitidos: 16"
+        ]
+      }
+    ],
+    "estadio": [
+      {
+        "entradas": [
+          "100",
+          "80",
+          "60",
+          "40",
+          "20",
+          "1",
+          "2",
+          "3",
+          "5",
+          "1",
+          "1",
+          "5",
+          "10",
+          "-1",
+          "-1"
+        ],
+        "salida": [
+          "Ingrese precios P1 P2 P3 P4 P5:",
+          "Ingrese clave (1..5) y cantidad (-1 -1 fin):",
+          "Venta: clave 1, cantidad 2, importe $200.0",
+          "Ingrese clave (1..5) y cantidad (-1 -1 fin):",
+          "Venta: clave 3, cantidad 5, importe $300.0",
+          "Ingrese clave (1..5) y cantidad (-1 -1 fin):",
+          "Venta: clave 1, cantidad 1, importe $100.0",
+          "Ingrese clave (1..5) y cantidad (-1 -1 fin):",
+          "Venta: clave 5, cantidad 10, importe $200.0",
+          "Ingrese clave (1..5) y cantidad (-1 -1 fin):",
+          "Boletos localidad 1: 3",
+          "Boletos localidad 2: 0",
+          "Boletos localidad 3: 5",
+          "Boletos localidad 4: 0",
+          "Boletos localidad 5: 10",
+          "Recaudacion total: $800.0"
+        ]
+      }
+    ]
+  }
 }

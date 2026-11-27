@@ -1,0 +1,41 @@
+// Código intermedio de tres direcciones (.ci)
+// Salida didáctica: no es la entrada de la TM
+    write "Ingrese el valor entero de P:"
+    writeln
+    read p
+    write "Ingrese el valor entero de Q:"
+    writeln
+    read q
+    t1 = p ^ 3
+    t2 = q ^ 4
+    t3 = t1 + t2
+    t4 = p ^ 2
+    t5 = 2 * t4
+    t6 = t3 - t5
+    valor = t6
+    write "Valores ingresados -> P = "
+    write p
+    write ", Q = "
+    write q
+    writeln
+    write "Resultado de P^3 + Q^4 - 2*P^2 = "
+    write valor
+    writeln
+    t7 = valor < 680
+    if_false t7 goto L2
+    write "Cumple la condicion (< 680): P = "
+    write p
+    write " y Q = "
+    write q
+    write " satisfacen la expresion"
+    writeln
+    goto L1
+L2:
+    write "No cumple la condicion (>= 680): P = "
+    write p
+    write " y Q = "
+    write q
+    write " no satisfacen la expresion"
+    writeln
+L1:
+    halt

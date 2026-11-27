@@ -1,8 +1,0 @@
-main {
-  // Ejercicio secuencial: (A + B)^2 / 3
-  int a, b;
-  float r;
-  cin >> a >> b;
-  r = (a + b) ^ 2 / 3.0;
-  cout << "(A + B)^2 / 3 = " << r;
-}

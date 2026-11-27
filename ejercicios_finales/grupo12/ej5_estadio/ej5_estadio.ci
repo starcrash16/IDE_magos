@@ -1,0 +1,91 @@
+// Código intermedio de tres direcciones (.ci)
+// Salida didáctica: no es la entrada de la TM
+    write "Ingrese precios P1 P2 P3 P4 P5:"
+    writeln
+    read p1
+    read p2
+    read p3
+    read p4
+    read p5
+    b1 = 0
+    b2 = 0
+    b3 = 0
+    b4 = 0
+    b5 = 0
+    total = 0.0
+    write "Ingrese clave (1..5) y cantidad (-1 -1 fin):"
+    writeln
+    read clave
+    read cant
+L1:
+    t1 = - 1
+    t2 = clave != t1
+    if_false t2 goto L2
+    precio = 0.0
+    t3 = clave == 1
+    if_false t3 goto L3
+    precio = p1
+    t4 = b1 + cant
+    b1 = t4
+L3:
+    t5 = clave == 2
+    if_false t5 goto L4
+    precio = p2
+    t6 = b2 + cant
+    b2 = t6
+L4:
+    t7 = clave == 3
+    if_false t7 goto L5
+    precio = p3
+    t8 = b3 + cant
+    b3 = t8
+L5:
+    t9 = clave == 4
+    if_false t9 goto L6
+    precio = p4
+    t10 = b4 + cant
+    b4 = t10
+L6:
+    t11 = clave == 5
+    if_false t11 goto L7
+    precio = p5
+    t12 = b5 + cant
+    b5 = t12
+L7:
+    t13 = (float) cant
+    t14 = t13 * precio
+    importe = t14
+    write "Venta: clave "
+    write clave
+    write ", cantidad "
+    write cant
+    write ", importe $"
+    write importe
+    writeln
+    t15 = total + importe
+    total = t15
+    write "Ingrese clave (1..5) y cantidad (-1 -1 fin):"
+    writeln
+    read clave
+    read cant
+    goto L1
+L2:
+    write "Boletos localidad 1: "
+    write b1
+    writeln
+    write "Boletos localidad 2: "
+    write b2
+    writeln
+    write "Boletos localidad 3: "
+    write b3
+    writeln
+    write "Boletos localidad 4: "
+    write b4
+    writeln
+    write "Boletos localidad 5: "
+    write b5
+    writeln
+    write "Recaudacion total: $"
+    write total
+    writeln
+    halt

@@ -1,0 +1,53 @@
+// Código intermedio de tres direcciones (.ci)
+// Salida didáctica: no es la entrada de la TM
+    write "Ingrese el monto de la compra ($):"
+    writeln
+    read monto
+    t1 = (float) 500
+    t2 = monto < t1
+    if_false t2 goto L2
+    t3 = (float) 0
+    desc = t3
+    goto L1
+L2:
+    t4 = (float) 1000
+    t5 = monto <= t4
+    if_false t5 goto L4
+    desc = 0.05
+    goto L3
+L4:
+    t6 = (float) 7000
+    t7 = monto <= t6
+    if_false t7 goto L6
+    desc = 0.11
+    goto L5
+L6:
+    t8 = (float) 15000
+    t9 = monto <= t8
+    if_false t9 goto L8
+    desc = 0.18
+    goto L7
+L8:
+    desc = 0.25
+L7:
+L5:
+L3:
+L1:
+    t10 = monto * desc
+    monto_desc = t10
+    t11 = monto - monto_desc
+    pagar = t11
+    write "Monto de la compra: $"
+    write monto
+    writeln
+    write "Descuento aplicado ("
+    t12 = (float) 100
+    t13 = desc * t12
+    write t13
+    write "%): $"
+    write monto_desc
+    writeln
+    write "Total a pagar: $"
+    write pagar
+    writeln
+    halt
